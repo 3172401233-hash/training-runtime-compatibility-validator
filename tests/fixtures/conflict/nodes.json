@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "node_id": "conflict-1",
+      "hostname": "conflict-1",
+      "labels": {"role": "trainer"},
+      "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "health": "healthy",
+      "driver": {"version": "550.54.14", "max_cuda_version": "12.4", "capabilities": ["sm_90", "nccl_p2p"]},
+      "gpus": [{"index": 0, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920}],
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "version": "1.2.0", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+      ]
+    },
+    {
+      "node_id": "conflict-2",
+      "hostname": "conflict-2",
+      "labels": {"role": "trainer"},
+      "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "health": "healthy",
+      "driver": {"version": "550.54.14", "max_cuda_version": "12.4", "capabilities": ["sm_90", "nccl_p2p"]},
+      "gpus": [{"index": 0, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920}],
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "version": "1.2.0", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+      ]
+    }
+  ]
+}

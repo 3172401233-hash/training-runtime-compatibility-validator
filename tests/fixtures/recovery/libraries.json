@@ -1,0 +1,18 @@
+{
+  "libraries": [
+    {"node": "recov-1", "soname": "libcuda.so.550.54.14", "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.550.54.14", "version": "550.54.14", "kind": "driver"},
+    {"node": "recov-1", "soname": "libcudart.so.12.4.1", "path": "/usr/local/cuda-12.4/lib64/libcudart.so.12.4.1", "version": "12.4.1", "kind": "cuda_runtime", "abi_id": "cuda-12.4", "family": "cuda12"},
+    {"node": "recov-1", "soname": "libnccl.so.2.21.5", "path": "/usr/lib/x86_64-linux-gnu/libnccl.so.2.21.5", "version": "2.21.5", "kind": "nccl", "abi_id": "nccl-2.21", "family": "nccl2"},
+    {"node": "recov-1", "soname": "libnccl-net-ib.so", "path": "/opt/nccl-plugins/libnccl-net-ib.so", "version": "2.21.5", "kind": "nccl_net_plugin", "transport": "ib", "nccl_interface": "ncclNet_v12", "built_against_abi": "nccl-2.21"},
+
+    {"node": "recov-2", "soname": "libcuda.so.550.54.14", "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.550.54.14", "version": "550.54.14", "kind": "driver"},
+    {"node": "recov-2", "soname": "libcudart.so.12.4.1", "path": "/usr/local/cuda-12.4/lib64/libcudart.so.12.4.1", "version": "12.4.1", "kind": "cuda_runtime", "abi_id": "cuda-12.4", "family": "cuda12"},
+    {"node": "recov-2", "soname": "libnccl.so.2.21.5", "path": "/usr/lib/x86_64-linux-gnu/libnccl.so.2.21.5", "version": "2.21.5", "kind": "nccl", "abi_id": "nccl-2.21", "family": "nccl2"},
+    {"node": "recov-2", "soname": "libnccl-net-ib.so", "path": "/opt/nccl-plugins/libnccl-net-ib.so", "version": "2.21.5", "kind": "nccl_net_plugin", "transport": "ib", "nccl_interface": "ncclNet_v12", "built_against_abi": "nccl-2.21"},
+
+    {"node": "recov-3", "soname": "libcuda.so.550.54.14", "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.550.54.14", "version": "550.54.14", "kind": "driver"},
+    {"node": "recov-3", "soname": "libcudart.so.12.4.1", "path": "/usr/local/cuda-12.4/lib64/libcudart.so.12.4.1", "version": "12.4.1", "kind": "cuda_runtime", "abi_id": "cuda-12.4", "family": "cuda12"},
+    {"node": "recov-3", "soname": "libnccl.so.2.21.5", "path": "/usr/lib/x86_64-linux-gnu/libnccl.so.2.21.5", "version": "2.21.5", "kind": "nccl", "abi_id": "nccl-2.21", "family": "nccl2"},
+    {"node": "recov-3", "soname": "libnccl-net-ib.so", "path": "/opt/nccl-plugins/libnccl-net-ib.so", "version": "2.21.5", "kind": "nccl_net_plugin", "transport": "ib", "nccl_interface": "ncclNet_v12", "built_against_abi": "nccl-2.21"}
+  ]
+}

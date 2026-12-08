@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "node_id": "node-h100-1",
+      "hostname": "h100-trainer-1",
+      "labels": {"role": "trainer", "zone": "az-a", "gpu": "h100"},
+      "image_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "health": "healthy",
+      "driver": {
+        "version": "550.54.14",
+        "max_cuda_version": "12.4",
+        "capabilities": ["sm_90", "nvlink", "nccl_p2p", "cuda_graphs", "cuda_ipc"]
+      },
+      "gpus": [
+        {"index": 0, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920},
+        {"index": 1, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920}
+      ],
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "version": "1.2.0", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "path": "/opt/ops/attn/libcustom_attn.so"},
+        {"name": "moe_dispatch", "package": "custom_ops_moe", "version": "0.9.0", "build_summary": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "path": "/opt/ops/moe/libcustom_moe.so"}
+      ]
+    },
+    {
+      "node_id": "node-h100-2",
+      "hostname": "h100-trainer-2",
+      "labels": {"role": "trainer", "zone": "az-a", "gpu": "h100"},
+      "image_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "health": "healthy",
+      "driver": {
+        "version": "550.54.14",
+        "max_cuda_version": "12.4",
+        "capabilities": ["sm_90", "nvlink", "nccl_p2p", "cuda_graphs", "cuda_ipc"]
+      },
+      "gpus": [
+        {"index": 0, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920},
+        {"index": 1, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920}
+      ],
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "version": "1.2.0", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "path": "/opt/ops/attn/libcustom_attn.so"}
+      ]
+    },
+    {
+      "node_id": "node-a100-1",
+      "hostname": "a100-trainer-1",
+      "labels": {"role": "trainer", "zone": "az-b", "gpu": "a100"},
+      "image_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "health": "healthy",
+      "driver": {
+        "version": "550.54.14",
+        "max_cuda_version": "12.4",
+        "capabilities": ["sm_80", "nvlink", "nccl_p2p"]
+      },
+      "gpus": [
+        {"index": 0, "name": "NVIDIA A100-SXM4-80GB", "compute_capability": "8.0", "memory_mb": 81920},
+        {"index": 1, "name": "NVIDIA A100-SXM4-80GB", "compute_capability": "8.0", "memory_mb": 81920}
+      ],
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "version": "1.2.0", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "path": "/opt/ops/attn/libcustom_attn.so"},
+        {"name": "moe_dispatch", "package": "custom_ops_moe", "version": "0.9.0", "build_summary": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "path": "/opt/ops/moe/libcustom_moe.so"}
+      ]
+    },
+    {
+      "node_id": "node-bad-plugin",
+      "hostname": "h100-trainer-bad-plugin",
+      "labels": {"role": "trainer", "zone": "az-c", "gpu": "h100"},
+      "image_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "health": "healthy",
+      "driver": {
+        "version": "550.54.14",
+        "max_cuda_version": "12.4",
+        "capabilities": ["sm_90", "nvlink", "nccl_p2p", "cuda_graphs", "cuda_ipc"]
+      },
+      "gpus": [
+        {"index": 0, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920}
+      ],
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "version": "1.2.0", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "path": "/opt/ops/attn/libcustom_attn.so"}
+      ]
+    },
+    {
+      "node_id": "node-missing-op",
+      "hostname": "h100-trainer-missing-op",
+      "labels": {"role": "trainer", "zone": "az-c", "gpu": "h100"},
+      "image_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "health": "healthy",
+      "driver": {
+        "version": "550.54.14",
+        "max_cuda_version": "12.4",
+        "capabilities": ["sm_90", "nvlink", "nccl_p2p", "cuda_graphs", "cuda_ipc"]
+      },
+      "gpus": [
+        {"index": 0, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920}
+      ],
+      "operators": []
+    },
+    {
+      "node_id": "node-stale-op",
+      "hostname": "h100-trainer-stale-op",
+      "labels": {"role": "trainer", "zone": "az-d", "gpu": "h100"},
+      "image_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "health": "healthy",
+      "driver": {
+        "version": "550.54.14",
+        "max_cuda_version": "12.4",
+        "capabilities": ["sm_90", "nvlink", "nccl_p2p", "cuda_graphs", "cuda_ipc"]
+      },
+      "gpus": [
+        {"index": 0, "name": "NVIDIA H100 80GB HBM3", "compute_capability": "9.0", "memory_mb": 81920}
+      ],
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "version": "1.2.0", "build_summary": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "path": "/opt/ops/attn/libcustom_attn.so"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "operator_builds": [
+    {
+      "name": "fused_attention",
+      "package": "custom_ops_attn",
+      "version": "1.2.0",
+      "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_commit": "a1b2c3d4e5f6",
+      "toolchain": "gcc-11.4.0",
+      "cuda_version": "12.4.1",
+      "cuda_abi_id": "cuda-12.4",
+      "nccl_abi_id": "nccl-2.21",
+      "cxx11_abi": "1",
+      "archs": ["sm_90", "sm_80"],
+      "build_inputs": {
+        "pytorch": "2.4.1+cu124",
+        "cuda": "12.4.1",
+        "nccl": "2.21.5",
+        "cxx11_abi": "1"
+      }
+    },
+    {
+      "name": "fused_attention",
+      "package": "custom_ops_attn",
+      "version": "1.2.0",
+      "build_summary": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_commit": "77e6f5a1b2c3",
+      "toolchain": "gcc-9.4.0",
+      "cuda_version": "11.8.0",
+      "cuda_abi_id": "cuda-11.8",
+      "nccl_abi_id": "nccl-2.18",
+      "cxx11_abi": "0",
+      "archs": ["sm_80"],
+      "build_inputs": {
+        "pytorch": "2.1.0+cu118",
+        "cuda": "11.8.0",
+        "nccl": "2.18.3",
+        "cxx11_abi": "0"
+      }
+    },
+    {
+      "name": "moe_dispatch",
+      "package": "custom_ops_moe",
+      "version": "0.9.0",
+      "build_summary": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "source_commit": "m0e9d1spatch",
+      "toolchain": "gcc-11.4.0",
+      "cuda_version": "12.4.1",
+      "cuda_abi_id": "cuda-12.4",
+      "nccl_abi_id": "nccl-2.21",
+      "cxx11_abi": "1",
+      "archs": ["sm_90", "sm_80"],
+      "build_inputs": {
+        "pytorch": "2.4.1+cu124",
+        "cuda": "12.4.1",
+        "nccl": "2.21.5",
+        "cxx11_abi": "1"
+      }
+    }
+  ]
+}

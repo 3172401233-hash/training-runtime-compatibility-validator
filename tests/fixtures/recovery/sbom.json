@@ -1,0 +1,13 @@
+{
+  "image": "registry.internal/training/recovery",
+  "tag": "recovery-drill",
+  "digest": "sha256:rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "built_at": "2026-12-02T00:00:00Z",
+  "components": [
+    {"name": "pytorch", "version": "2.4.1+cu124", "type": "framework", "build_summary": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},
+    {"name": "cuda-runtime", "version": "12.4.1", "type": "cuda", "abi_id": "cuda-12.4", "family": "cuda12", "soname": "libcudart.so.12"},
+    {"name": "libnccl2", "version": "2.21.5", "type": "nccl", "abi_id": "nccl-2.21", "family": "nccl2", "soname": "libnccl.so.2"},
+    {"name": "nccl-plugin-net-ib", "version": "2.21.5", "type": "nccl_plugin", "abi_id": "ncclNet_v12", "soname": "libnccl-net-ib.so"},
+    {"name": "custom-ops-attn", "version": "1.2.0", "type": "operator", "package": "custom_ops_attn", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+  ]
+}

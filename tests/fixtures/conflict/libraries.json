@@ -1,0 +1,15 @@
+{
+  "libraries": [
+    {"node": "conflict-1", "soname": "libcuda.so.550.54.14", "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.550.54.14", "version": "550.54.14", "kind": "driver"},
+    {"node": "conflict-1", "soname": "libcudart.so.12.4.1", "path": "/usr/local/cuda-12.4/lib64/libcudart.so.12.4.1", "version": "12.4.1", "kind": "cuda_runtime", "abi_id": "cuda-12.4", "family": "cuda12"},
+    {"node": "conflict-1", "soname": "libnccl.so.2.21.5", "path": "/usr/lib/x86_64-linux-gnu/libnccl.so.2.21.5", "version": "2.21.5", "kind": "nccl", "abi_id": "nccl-2.21", "family": "nccl2"},
+    {"node": "conflict-1", "soname": "libnccl-net-stale.so", "path": "/opt/nccl-plugins/stale/libnccl-net-stale.so", "version": "2.21.5", "kind": "nccl_net_plugin", "transport": "ib", "nccl_interface": "ncclNet_v10", "built_against_abi": "nccl-2.18"},
+    {"node": "conflict-1", "soname": "libnccl-net-ib-vendor.so", "path": "/opt/nccl-plugins/vendor/libnccl-net-ib-vendor.so", "version": "1.3.0", "kind": "nccl_net_plugin", "transport": "ib", "nccl_interface": "ncclNet_v12", "built_against_abi": "nccl-2.21"},
+
+    {"node": "conflict-2", "soname": "libcuda.so.550.54.14", "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.550.54.14", "version": "550.54.14", "kind": "driver"},
+    {"node": "conflict-2", "soname": "libcudart.so.12.4.1", "path": "/usr/local/cuda-12.4/lib64/libcudart.so.12.4.1", "version": "12.4.1", "kind": "cuda_runtime", "abi_id": "cuda-12.4", "family": "cuda12"},
+    {"node": "conflict-2", "soname": "libnccl.so.2.21.5", "path": "/usr/lib/x86_64-linux-gnu/libnccl.so.2.21.5", "version": "2.21.5", "kind": "nccl", "abi_id": "nccl-2.21", "family": "nccl2"},
+    {"node": "conflict-2", "soname": "libnccl-net-stale.so", "path": "/opt/nccl-plugins/stale/libnccl-net-stale.so", "version": "2.21.5", "kind": "nccl_net_plugin", "transport": "ib", "nccl_interface": "ncclNet_v10", "built_against_abi": "nccl-2.18"},
+    {"node": "conflict-2", "soname": "libnccl-net-ib-vendor.so", "path": "/opt/nccl-plugins/vendor/libnccl-net-ib-vendor.so", "version": "1.3.0", "kind": "nccl_net_plugin", "transport": "ib", "nccl_interface": "ncclNet_v12", "built_against_abi": "nccl-2.21"}
+  ]
+}

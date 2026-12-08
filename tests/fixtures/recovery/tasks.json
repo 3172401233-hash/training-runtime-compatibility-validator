@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    {
+      "task_id": "train-recov-3",
+      "name": "Three-node A100 recovery drill",
+      "required_nodes": 3,
+      "framework": {"name": "pytorch", "version": "2.4.1+cu124"},
+      "driver": {
+        "min_version": "525.60.13",
+        "required_capabilities": ["sm_80", "nccl_p2p"]
+      },
+      "cuda": {"fallback": "allow"},
+      "nccl": {"fallback": "deny"},
+      "nccl_plugin": {"interface": "ncclNet_v12"},
+      "operators": [
+        {
+          "name": "fused_attention",
+          "package": "custom_ops_attn",
+          "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "collective": {"uniform_nccl_abi": true},
+      "non_fallback_conditions": [
+        "driver_capability",
+        "operator_build_summary",
+        "nccl_abi_exact",
+        "nccl_plugin_abi",
+        "cxx11_abi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "abi": {
+    "cuda": {
+      "families": {
+        "cuda12": {
+          "minor_compatible": true,
+          "fallback_policy": "same_family_minor",
+          "description": "Declared policy: all cuda-12.x ABI identities share the cuda12 runtime ABI family; minor drift is eligible for explicit, policy-gated fallback."
+        },
+        "cuda11": {
+          "minor_compatible": true,
+          "fallback_policy": "same_family_minor"
+        }
+      },
+      "abi_versions": {
+        "11.8": {"abi_id": "cuda-11.8", "family": "cuda11"},
+        "12.0": {"abi_id": "cuda-12.0", "family": "cuda12"},
+        "12.1": {"abi_id": "cuda-12.1", "family": "cuda12"},
+        "12.4": {"abi_id": "cuda-12.4", "family": "cuda12"},
+        "12.6": {"abi_id": "cuda-12.6", "family": "cuda12"}
+      }
+    },
+    "nccl": {
+      "families": {
+        "nccl2": {
+          "minor_compatible": false,
+          "fallback_policy": "exact_abi",
+          "description": "Collective NCCL peers must use the same registered NCCL ABI identity; minor drift is not a fallback for collective tasks."
+        }
+      },
+      "abi_versions": {
+        "2.18": {"abi_id": "nccl-2.18", "family": "nccl2"},
+        "2.19": {"abi_id": "nccl-2.19", "family": "nccl2"},
+        "2.20": {"abi_id": "nccl-2.20", "family": "nccl2"},
+        "2.21": {"abi_id": "nccl-2.21", "family": "nccl2"}
+      }
+    },
+    "nccl_plugin": {
+      "families": {
+        "nccl_plugin_iface": {
+          "minor_compatible": false,
+          "fallback_policy": "exact_interface"
+        }
+      },
+      "abi_versions": {
+        "v10": {"abi_id": "ncclNet_v10", "family": "nccl_plugin_iface"},
+        "v11": {"abi_id": "ncclNet_v11", "family": "nccl_plugin_iface"},
+        "v12": {"abi_id": "ncclNet_v12", "family": "nccl_plugin_iface"}
+      }
+    },
+    "cxx11": {
+      "families": {
+        "cxx11abi": {
+          "minor_compatible": false,
+          "fallback_policy": "exact_tag"
+        }
+      },
+      "abi_versions": {
+        "0": {"abi_id": "cxx11abi-0", "family": "cxx11"},
+        "1": {"abi_id": "cxx11abi-1", "family": "cxx11"}
+      }
+    }
+  },
+  "compatibility_edges": [
+    {
+      "kind": "cuda",
+      "required_abi": "cuda-12.4",
+      "provided_abi": "cuda-12.1",
+      "verdict": "fallback",
+      "code": "CUDA_MINOR_FALLBACK",
+      "rule": "same_family_minor",
+      "message": "Framework built against CUDA 12.4 may use a CUDA 12.1 runtime under the declared cuda12 minor fallback policy."
+    },
+    {
+      "kind": "cuda",
+      "required_abi": "cuda-12.4",
+      "provided_abi": "cuda-12.6",
+      "verdict": "fallback",
+      "code": "CUDA_MINOR_FALLBACK",
+      "rule": "same_family_minor"
+    },
+    {
+      "kind": "cuda",
+      "required_abi": "cuda-12.4",
+      "provided_abi": "cuda-11.8",
+      "verdict": "mismatch",
+      "code": "CUDA_MAJOR_ABI_MISMATCH",
+      "message": "CUDA 12.x and 11.x are different ABI families."
+    }
+  ],
+  "nccl_plugin_interfaces": {
+    "nccl-2.18": ["ncclNet_v10", "ncclNet_v11"],
+    "nccl-2.19": ["ncclNet_v11", "ncclNet_v12"],
+    "nccl-2.20": ["ncclNet_v11", "ncclNet_v12"],
+    "nccl-2.21": ["ncclNet_v11", "ncclNet_v12"]
+  }
+}

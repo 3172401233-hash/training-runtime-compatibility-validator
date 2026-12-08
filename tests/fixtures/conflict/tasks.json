@@ -1,0 +1,23 @@
+{
+  "tasks": [
+    {
+      "task_id": "train-conflict-fleet",
+      "name": "Two-node fleet with conflicting NCCL plugins",
+      "required_nodes": 2,
+      "driver": {"min_version": "525.60.13", "required_capabilities": ["sm_90", "nccl_p2p"]},
+      "cuda": {"abi_id": "cuda-12.4", "family": "cuda12", "version": "12.4", "fallback": "allow"},
+      "nccl": {"abi_id": "nccl-2.21", "family": "nccl2", "version": "2.21", "fallback": "deny"},
+      "nccl_plugin": {"interface": "ncclNet_v12"},
+      "operators": [
+        {"name": "fused_attention", "package": "custom_ops_attn", "build_summary": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+      ],
+      "collective": {"uniform_nccl_abi": true},
+      "non_fallback_conditions": [
+        "driver_capability",
+        "operator_build_summary",
+        "nccl_abi_exact",
+        "nccl_plugin_abi"
+      ]
+    }
+  ]
+}

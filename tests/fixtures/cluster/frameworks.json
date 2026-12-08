@@ -1,0 +1,30 @@
+{
+  "frameworks": [
+    {
+      "name": "pytorch",
+      "version": "2.4.1+cu124",
+      "build_summary": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "source_commit": "pt241-cu124",
+      "requires": {
+        "cuda": {
+          "abi_id": "cuda-12.4",
+          "family": "cuda12",
+          "version": "12.4",
+          "min_runtime": "12.0"
+        },
+        "nccl": {
+          "abi_id": "nccl-2.21",
+          "family": "nccl2",
+          "version": "2.21"
+        },
+        "cxx11_abi": {
+          "abi_id": "cxx11abi-1",
+          "family": "cxx11",
+          "version": "1",
+          "tags": {"GLIBCXX_USE_CXX11_ABI": "1"}
+        },
+        "driver_min_version": "525.60.13"
+      }
+    }
+  ]
+}
